@@ -12,3 +12,5 @@ pgvector
 psycopg[binary]
 pypdf
 ollama
+streamlit
+google-generativeai
