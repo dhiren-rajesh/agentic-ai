@@ -8,14 +8,13 @@ from dotenv import load_dotenv
 load_dotenv()
 
 os.environ["GROQ_API_KEY"] = os.getenv("GROQ_API_KEY")
-os.environ["OPENAI_API_KEY"] = os.getenv("OPENAI_API_KEY")
 
 
 # Web Search Agent
 websearch_agent=Agent(
     name="WebSearchAgent",
     role="Search Web for financial information using DuckDuckGo",
-    model=Groq(id="llama3-groq-70b-8192-tool-use-preview"),
+    model=Groq(id="llama-3.3-70b-versatile"),
     tools=[DuckDuckGo()],
     instructions="Provide me with the source of your information.",
     show_tools_calls=True,
@@ -26,7 +25,7 @@ websearch_agent=Agent(
 financial_agent=Agent(
     name="FinancialAgent",
     role="Provide financial data using YFinanceTools",
-    model=Groq(id="llama3-groq-70b-8192-tool-use-preview"),
+    model=Groq(id="llama-3.3-70b-versatile"),
     tools=[YFinanceTools(stock_price=True, analyst_recommendations=True, stock_fundamentals=True, company_news=True)],
     instructions="Use tables to present data,",
     show_tools_calls=True,
@@ -35,6 +34,7 @@ financial_agent=Agent(
 
 # Multi AI Agent
 multi_ai_agent=Agent(
+    model=Groq(id="llama-3.3-70b-versatile"),
     team=[websearch_agent, financial_agent],
     name="MultiAIAgent",
     instructions=["Collaborate to provide accurate financial information.","Provide sources for all data used.","Use tables to present financial data."],
